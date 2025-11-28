@@ -42,7 +42,6 @@ class AccountTransferControllerTest {
         verify(service, times(1)).findAllById(ids);
     }
 
-
     @Test
     void read_ShouldReturnTransfer() {
         Long id = 1L;
