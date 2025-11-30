@@ -2,31 +2,37 @@ package com.bank.transfer.controller;
 
 import com.bank.transfer.dto.CardTransferDto;
 import com.bank.transfer.service.CardTransferService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.ResponseEntity;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@ExtendWith(MockitoExtension.class)
+@WebMvcTest(CardTransferController.class)
 class CardTransferControllerTest {
 
-    @Mock
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @MockBean
     private CardTransferService service;
 
-    @InjectMocks
-    private CardTransferController controller;
-
     @Test
-    void readAll_ShouldReturnListOfTransfers() {
+    void readAll_ShouldReturnListOfTransfers() throws Exception {
         List<Long> ids = Arrays.asList(1L, 2L);
         CardTransferDto dto1 = new CardTransferDto(1L, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         CardTransferDto dto2 = new CardTransferDto(2L, 7890123456789012L, BigDecimal.valueOf(2000), "Transfer", 2L);
@@ -34,45 +40,66 @@ class CardTransferControllerTest {
 
         when(service.findAllById(ids)).thenReturn(expected);
 
-        ResponseEntity<List<CardTransferDto>> response = controller.readAll(ids);
+        mockMvc.perform(get("/card/read/all")
+                        .param("ids", "1", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(1L))
+                .andExpect(jsonPath("$[0].cardNumber").value(1234567890123456L))
+                .andExpect(jsonPath("$[1].id").value(2L))
+                .andExpect(jsonPath("$[1].cardNumber").value(7890123456789012L));
 
-        assertEquals(expected, response.getBody());
         verify(service, times(1)).findAllById(ids);
     }
 
     @Test
-    void read_ShouldReturnTransfer() {
+    void read_ShouldReturnTransfer() throws Exception {
         Long id = 1L;
         CardTransferDto expected = new CardTransferDto(id, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
+
         when(service.findById(id)).thenReturn(expected);
 
-        CardTransferDto result = controller.read(id);
+        mockMvc.perform(get("/card/read/{id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1L))
+                .andExpect(jsonPath("$.cardNumber").value(1234567890123456L))
+                .andExpect(jsonPath("$.amount").value(1000));
 
-        assertEquals(expected, result);
         verify(service, times(1)).findById(id);
     }
 
     @Test
-    void create_ShouldCreateTransfer() {
+    void create_ShouldCreateTransfer() throws Exception {
         CardTransferDto input = new CardTransferDto(null, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         CardTransferDto expected = new CardTransferDto(1L, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        when(service.save(input)).thenReturn(expected);
 
-        ResponseEntity<CardTransferDto> response = controller.create(input);
+        when(service.save(any(CardTransferDto.class))).thenReturn(expected);
 
-        assertEquals(expected, response.getBody());
-        verify(service, times(1)).save(input);
+        mockMvc.perform(post("/card/create")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(input)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1L))
+                .andExpect(jsonPath("$.cardNumber").value(1234567890123456L));
+
+        verify(service, times(1)).save(any(CardTransferDto.class));
     }
 
     @Test
-    void update_ShouldUpdateTransfer() {
+    void update_ShouldUpdateTransfer() throws Exception {
         Long id = 1L;
         CardTransferDto input = new CardTransferDto(null, 1234567890123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
         CardTransferDto expected = new CardTransferDto(id, 1234567890123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
-        when(service.update(id, input)).thenReturn(expected);
-        ResponseEntity<CardTransferDto> response = controller.update(id, input);
 
-        assertEquals(expected, response.getBody());
-        verify(service, times(1)).update(id, input);
+        when(service.update(eq(id), any(CardTransferDto.class))).thenReturn(expected);
+
+        mockMvc.perform(put("/card/update/{id}", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(input)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1L))
+                .andExpect(jsonPath("$.amount").value(1500))
+                .andExpect(jsonPath("$.purpose").value("Updated Payment"));
+
+        verify(service, times(1)).update(eq(id), any(CardTransferDto.class));
     }
 }
