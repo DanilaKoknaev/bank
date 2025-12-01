@@ -10,7 +10,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-
+// TODO разверни импорты
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -23,10 +23,14 @@ class AuditControllerTest {
 
     @MockBean
     private AuditService service;
+// TODO на каждый метод пишется по 2 теста - с позитивным и негативным сценарием
 
+    // TODO добавь @DisplayName() с понятным описанием теста на русском по типу:
+    //  "Поиск по id, успешно", "Поиск по несуществующему id, ошибка"
     @Test
     void read_ShouldReturnAudit() throws Exception {
         Long id = 1L;
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AuditDto expected = new AuditDto(id, "AccountTransfer", "CREATE", "user1", "user1",
                 Timestamp.valueOf(LocalDateTime.now()), Timestamp.valueOf(LocalDateTime.now()),
                 "{\"amount\":1000}", "{\"amount\":500}");

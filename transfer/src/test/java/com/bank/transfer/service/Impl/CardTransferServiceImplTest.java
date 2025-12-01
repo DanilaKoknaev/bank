@@ -16,7 +16,7 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-
+// TODO разверни импорты
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -34,11 +34,14 @@ class CardTransferServiceImplTest {
 
     @InjectMocks
     private CardTransferServiceImpl service;
+// TODO на каждый метод пишется по 2 теста - с позитивным и негативным сценарием
 
+    // TODO добавь @DisplayName() с понятным описанием теста на русском по типу:
+    //  "Поиск по id, успешно", "Поиск по несуществующему id, ошибка"
     @Test
     void findAllById_ShouldReturnListOfTransfers() {
         List<Long> ids = Arrays.asList(1L, 2L);
-
+// TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         CardTransferEntity entity1 = new CardTransferEntity(1L, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         CardTransferEntity entity2 = new CardTransferEntity(2L, 7890123456789012L, BigDecimal.valueOf(2000), "Transfer", 2L);
 
@@ -63,7 +66,7 @@ class CardTransferServiceImplTest {
     @Test
     void findAllById_WithNonExistentId_ShouldThrowException() {
         List<Long> ids = Arrays.asList(1L, 999L);
-
+// TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         CardTransferEntity entity1 = new CardTransferEntity(1L, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         CardTransferDto dto1 = new CardTransferDto(1L, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
 
@@ -85,6 +88,7 @@ class CardTransferServiceImplTest {
     @Test
     void findById_WhenTransferExists_ShouldReturnTransfer() {
         Long id = 1L;
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         CardTransferEntity entity = new CardTransferEntity(id, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         CardTransferDto expected = new CardTransferDto(id, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
 
@@ -115,6 +119,7 @@ class CardTransferServiceImplTest {
 
     @Test
     void save_ShouldSaveAndReturnTransfer() {
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         CardTransferDto input = new CardTransferDto(null, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         CardTransferEntity entity = new CardTransferEntity(null, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         CardTransferEntity savedEntity = new CardTransferEntity(1L, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
@@ -133,6 +138,7 @@ class CardTransferServiceImplTest {
     @Test
     void update_WhenTransferExists_ShouldUpdateAndReturnTransfer() {
         Long id = 1L;
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         CardTransferDto input = new CardTransferDto(null, 1234567890123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
         CardTransferEntity existingEntity = new CardTransferEntity(id, 1234567890123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         CardTransferEntity updatedEntity = new CardTransferEntity(id, 1234567890123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);

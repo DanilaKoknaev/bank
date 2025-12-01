@@ -14,7 +14,7 @@ import javax.persistence.EntityNotFoundException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.Optional;
-
+// TODO разверни импорты
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -29,10 +29,12 @@ class AuditServiceImplTest {
 
     @InjectMocks
     private AuditServiceImpl service;
-
+    // TODO добавь @DisplayName() с понятным описанием теста на русском по типу:
+    //  "Поиск по id, успешно", "Поиск по несуществующему id, ошибка"
     @Test
     void findById_WhenAuditExists_ShouldReturnAudit() {
         Long id = 1L;
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AuditEntity entity = new AuditEntity(id, "AccountTransfer", "CREATE", "user1", "user1",
                 Timestamp.valueOf(LocalDateTime.now()), Timestamp.valueOf(LocalDateTime.now()),
                 "{}", "{}");

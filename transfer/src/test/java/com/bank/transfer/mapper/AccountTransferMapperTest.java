@@ -8,7 +8,7 @@ import org.mapstruct.factory.Mappers;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
-
+// TODO разверни импорты
 import static org.junit.jupiter.api.Assertions.*;
 
 class AccountTransferMapperTest {
@@ -28,6 +28,7 @@ class AccountTransferMapperTest {
         AccountTransferEntity entity = mapper.toEntity(dto);
 
         assertNotNull(entity);
+        // TODO такие комментарии нужно удалять. Проверь во всех местах
         assertNull(entity.getId()); // id should be ignored
         assertEquals(dto.getAccountNumber(), entity.getAccountNumber());
         assertEquals(dto.getAmount(), entity.getAmount());
@@ -85,6 +86,7 @@ class AccountTransferMapperTest {
 
     @Test
     void toDtoList_ShouldMapEntityListToDtoList() {
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AccountTransferEntity entity1 = new AccountTransferEntity(
                 1L, 702810100000011111L, BigDecimal.valueOf(1000.00), "Первый перевод", 101L
         );
@@ -144,6 +146,7 @@ class AccountTransferMapperTest {
 
     @Test
     void mergeToEntity_WithNullDto_ShouldReturnTargetEntity() {
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AccountTransferEntity existingEntity = new AccountTransferEntity(
                 1L, 702810100000011111L, BigDecimal.valueOf(1000.00), "Тестовый перевод", 101L
         );

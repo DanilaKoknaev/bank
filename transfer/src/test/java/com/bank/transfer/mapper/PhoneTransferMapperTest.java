@@ -8,7 +8,7 @@ import org.mapstruct.factory.Mappers;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
-
+// TODO разверни импорты
 import static org.junit.jupiter.api.Assertions.*;
 
 class PhoneTransferMapperTest {
@@ -76,6 +76,7 @@ class PhoneTransferMapperTest {
         PhoneTransferEntity result = mapper.mergeToEntity(dto, existingEntity);
 
         assertNotNull(result);
+        // TODO такие комментарии нужно удалять. Проверь во всех местах
         assertEquals(10L, result.getId()); // Original ID should be preserved
         assertEquals(dto.getPhoneNumber(), result.getPhoneNumber());
         assertEquals(dto.getAmount(), result.getAmount());

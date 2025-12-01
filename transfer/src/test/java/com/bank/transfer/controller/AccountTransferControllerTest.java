@@ -15,7 +15,9 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+// TODO удали серые импорты
 import static org.mockito.ArgumentMatchers.anyList;
+// TODO разверни импорты
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -31,10 +33,14 @@ class AccountTransferControllerTest {
 
     @MockBean
     private AccountTransferService service;
+// TODO на каждый метод пишется по 2 теста - с позитивным и негативным сценарием
 
+    // TODO добавь @DisplayName() с понятным описанием теста на русском по типу:
+    //  "Поиск по id, успешно", "Поиск по несуществующему id, ошибка"
     @Test
     void readAll_ShouldReturnListOfTransfers() throws Exception {
         List<Long> ids = Arrays.asList(1L, 2L);
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AccountTransferDto dto1 = new AccountTransferDto(1L, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         AccountTransferDto dto2 = new AccountTransferDto(2L, 789012L, BigDecimal.valueOf(2000), "Transfer", 2L);
         List<AccountTransferDto> expected = Arrays.asList(dto1, dto2);
@@ -55,6 +61,7 @@ class AccountTransferControllerTest {
     @Test
     void read_ShouldReturnTransfer() throws Exception {
         Long id = 1L;
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AccountTransferDto expected = new AccountTransferDto(id, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
 
         when(service.findById(id)).thenReturn(expected);
@@ -71,6 +78,7 @@ class AccountTransferControllerTest {
 
     @Test
     void create_ShouldCreateTransfer() throws Exception {
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AccountTransferDto input = new AccountTransferDto(null, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
         AccountTransferDto expected = new AccountTransferDto(1L, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
 
@@ -90,6 +98,7 @@ class AccountTransferControllerTest {
     @Test
     void update_ShouldUpdateTransfer() throws Exception {
         Long id = 1L;
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AccountTransferDto input = new AccountTransferDto(null, 123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
         AccountTransferDto expected = new AccountTransferDto(id, 123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
 

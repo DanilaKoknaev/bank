@@ -15,6 +15,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+// TODO разверни импорты
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -30,10 +31,14 @@ class PhoneTransferControllerTest {
 
     @MockBean
     private PhoneTransferService service;
+// TODO на каждый метод пишется по 2 теста - с позитивным и негативным сценарием
 
+    // TODO добавь @DisplayName() с понятным описанием теста на русском по типу:
+    //  "Поиск по id, успешно", "Поиск по несуществующему id, ошибка"
     @Test
     void readAll_ShouldReturnListOfTransfers() throws Exception {
         List<Long> ids = Arrays.asList(1L, 2L);
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         PhoneTransferDto dto1 = new PhoneTransferDto(1L, 79123456789L, BigDecimal.valueOf(1000), "Payment", 1L);
         PhoneTransferDto dto2 = new PhoneTransferDto(2L, 79098765432L, BigDecimal.valueOf(2000), "Transfer", 2L);
         List<PhoneTransferDto> expected = Arrays.asList(dto1, dto2);
@@ -54,6 +59,7 @@ class PhoneTransferControllerTest {
     @Test
     void read_ShouldReturnTransfer() throws Exception {
         Long id = 1L;
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         PhoneTransferDto expected = new PhoneTransferDto(id, 79123456789L, BigDecimal.valueOf(1000), "Payment", 1L);
 
         when(service.findById(id)).thenReturn(expected);
@@ -69,6 +75,7 @@ class PhoneTransferControllerTest {
 
     @Test
     void create_ShouldCreateTransfer() throws Exception {
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         PhoneTransferDto input = new PhoneTransferDto(null, 79123456789L, BigDecimal.valueOf(1000), "Payment", 1L);
         PhoneTransferDto expected = new PhoneTransferDto(1L, 79123456789L, BigDecimal.valueOf(1000), "Payment", 1L);
 
@@ -87,6 +94,7 @@ class PhoneTransferControllerTest {
     @Test
     void update_ShouldUpdateTransfer() throws Exception {
         Long id = 1L;
+        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         PhoneTransferDto input = new PhoneTransferDto(null, 79123456789L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
         PhoneTransferDto expected = new PhoneTransferDto(id, 79123456789L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
 
