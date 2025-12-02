@@ -8,8 +8,10 @@ import org.mapstruct.factory.Mappers;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
-// TODO разверни импорты
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CardTransferMapperTest {
 
@@ -28,8 +30,7 @@ class CardTransferMapperTest {
         CardTransferEntity entity = mapper.toEntity(dto);
 
         assertNotNull(entity);
-        // TODO такие комментарии нужно удалять. Проверь во всех местах
-        assertNull(entity.getId()); // id should be ignored
+        assertNull(entity.getId());
         assertEquals(dto.getCardNumber(), entity.getCardNumber());
         assertEquals(dto.getAmount(), entity.getAmount());
         assertEquals(dto.getPurpose(), entity.getPurpose());
@@ -77,7 +78,7 @@ class CardTransferMapperTest {
         CardTransferEntity result = mapper.mergeToEntity(dto, existingEntity);
 
         assertNotNull(result);
-        assertEquals(5L, result.getId()); // Original ID should be preserved
+        assertEquals(5L, result.getId());
         assertEquals(dto.getCardNumber(), result.getCardNumber());
         assertEquals(dto.getAmount(), result.getAmount());
         assertEquals(dto.getPurpose(), result.getPurpose());
@@ -86,15 +87,26 @@ class CardTransferMapperTest {
 
     @Test
     void toDtoList_ShouldMapEntityListToDtoList() {
-        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         CardTransferEntity entity1 = new CardTransferEntity(
-                1L, 1111222233334444L, BigDecimal.valueOf(1000.00), "Первый перевод", 123L
+                1L,
+                1111222233334444L,
+                BigDecimal.valueOf(1000.00),
+                "Первый перевод",
+                123L
         );
         CardTransferEntity entity2 = new CardTransferEntity(
-                2L, 5555666677778888L, BigDecimal.valueOf(2000.00), "Второй перевод", 456L
+                2L,
+                5555666677778888L,
+                BigDecimal.valueOf(2000.00),
+                "Второй перевод",
+                456L
         );
         CardTransferEntity entity3 = new CardTransferEntity(
-                3L, 9999888877776666L, BigDecimal.valueOf(3000.00), "Третий перевод", 789L
+                3L,
+                9999888877776666L,
+                BigDecimal.valueOf(3000.00),
+                "Третий перевод",
+                789L
         );
 
         List<CardTransferEntity> entities = Arrays.asList(entity1, entity2, entity3);

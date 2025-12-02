@@ -5,6 +5,7 @@ import com.bank.transfer.entity.AccountTransferEntity;
 import com.bank.transfer.mapper.AccountTransferMapper;
 import com.bank.transfer.repository.AccountTransferRepository;
 import com.bank.transfer.service.common.EntityNotFoundReturner;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -16,10 +17,17 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-// TODO разверни импорты
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class AccountTransferServiceImplTest {
@@ -36,19 +44,39 @@ class AccountTransferServiceImplTest {
     @InjectMocks
     private AccountTransferServiceImpl service;
 
-    // TODO на каждый метод пишется по 2 теста - с позитивным и негативным сценарием
-
-    // TODO добавь @DisplayName() с понятным описанием теста на русском по типу:
-    //  "Поиск по id, успешно", "Поиск по несуществующему id, ошибка"
     @Test
+    @DisplayName("Поиск всех переводов по списку id, успешно")
     void findAllById_ShouldReturnListOfTransfers() {
         List<Long> ids = Arrays.asList(1L, 2L);
-// TODO разбей строки, чтобы не выходить за пределы стандартного экрана
-        AccountTransferEntity entity1 = new AccountTransferEntity(1L, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        AccountTransferEntity entity2 = new AccountTransferEntity(2L, 789012L, BigDecimal.valueOf(2000), "Transfer", 2L);
+        AccountTransferEntity entity1 = new AccountTransferEntity(
+                1L,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
+        AccountTransferEntity entity2 = new AccountTransferEntity(
+                2L,
+                789012L,
+                BigDecimal.valueOf(2000),
+                "Transfer",
+                2L
+        );
 
-        AccountTransferDto dto1 = new AccountTransferDto(1L, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        AccountTransferDto dto2 = new AccountTransferDto(2L, 789012L, BigDecimal.valueOf(2000), "Transfer", 2L);
+        AccountTransferDto dto1 = new AccountTransferDto(
+                1L,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
+        AccountTransferDto dto2 = new AccountTransferDto(
+                2L,
+                789012L,
+                BigDecimal.valueOf(2000),
+                "Transfer",
+                2L
+        );
 
         when(repository.findById(1L)).thenReturn(Optional.of(entity1));
         when(repository.findById(2L)).thenReturn(Optional.of(entity2));
@@ -68,19 +96,27 @@ class AccountTransferServiceImplTest {
     }
 
     @Test
+    @DisplayName("Поиск всех переводов по списку id с несуществующим id, ошибка")
     void findAllById_WithNonExistentId_ShouldThrowException() {
         List<Long> ids = Arrays.asList(1L, 999L);
-// TODO разбей строки, чтобы не выходить за пределы стандартного экрана
-        AccountTransferEntity entity1 = new AccountTransferEntity(1L, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        AccountTransferDto dto1 = new AccountTransferDto(1L, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
+        AccountTransferEntity entity1 = new AccountTransferEntity(
+                1L,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
 
-        EntityNotFoundException exception = new EntityNotFoundException("Не найден перевод по номеру счета с ID 999");
+        EntityNotFoundException exception = new EntityNotFoundException(
+                "Не найден перевод по номеру счета с ID 999"
+        );
 
         when(repository.findById(1L)).thenReturn(Optional.of(entity1));
         when(repository.findById(999L)).thenReturn(Optional.empty());
-        when(mapper.toDto(entity1)).thenReturn(dto1);
-        when(notFoundReturner.getEntityNotFoundException(999L, "Не найден перевод по номеру счета с ID "))
-                .thenReturn(exception);
+        when(notFoundReturner.getEntityNotFoundException(
+                eq(999L),
+                eq("Не найден перевод по номеру счета с ID ")
+        )).thenReturn(exception);
 
         EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
             service.findAllById(ids);
@@ -92,23 +128,23 @@ class AccountTransferServiceImplTest {
     }
 
     @Test
-    void findAllById_WithEmptyList_ShouldReturnEmptyList() {
-        List<Long> ids = Arrays.asList();
-
-        List<AccountTransferDto> result = service.findAllById(ids);
-
-        assertNotNull(result);
-        assertTrue(result.isEmpty());
-        verify(repository, never()).findById(any());
-    }
-
-
-    @Test
+    @DisplayName("Поиск перевода по id, успешно")
     void findById_WhenTransferExists_ShouldReturnTransfer() {
         Long id = 1L;
-        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
-        AccountTransferEntity entity = new AccountTransferEntity(id, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        AccountTransferDto expected = new AccountTransferDto(id, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
+        AccountTransferEntity entity = new AccountTransferEntity(
+                id,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
+        AccountTransferDto expected = new AccountTransferDto(
+                id,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
 
         when(repository.findById(id)).thenReturn(Optional.of(entity));
         when(mapper.toDto(entity)).thenReturn(expected);
@@ -120,12 +156,18 @@ class AccountTransferServiceImplTest {
     }
 
     @Test
+    @DisplayName("Поиск перевода по несуществующему id, ошибка")
     void findById_WhenTransferNotExists_ShouldThrowException() {
         Long id = 999L;
-        EntityNotFoundException exception = new EntityNotFoundException("Не найден перевод по номеру счета с ID " + id);
+        EntityNotFoundException exception = new EntityNotFoundException(
+                "Не найден перевод по номеру счета с ID " + id
+        );
 
         when(repository.findById(id)).thenReturn(Optional.empty());
-        when(notFoundReturner.getEntityNotFoundException(id, "Не найден перевод по номеру счета с ID ")).thenReturn(exception);
+        when(notFoundReturner.getEntityNotFoundException(
+                eq(id),
+                eq("Не найден перевод по номеру счета с ID ")
+        )).thenReturn(exception);
 
         EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
             service.findById(id);
@@ -136,12 +178,36 @@ class AccountTransferServiceImplTest {
     }
 
     @Test
+    @DisplayName("Сохранение перевода, успешно")
     void save_ShouldSaveAndReturnTransfer() {
-        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
-        AccountTransferDto input = new AccountTransferDto(null, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        AccountTransferEntity entity = new AccountTransferEntity(null, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        AccountTransferEntity savedEntity = new AccountTransferEntity(1L, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        AccountTransferDto expected = new AccountTransferDto(1L, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
+        AccountTransferDto input = new AccountTransferDto(
+                null,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
+        AccountTransferEntity entity = new AccountTransferEntity(
+                null,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
+        AccountTransferEntity savedEntity = new AccountTransferEntity(
+                1L,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
+        AccountTransferDto expected = new AccountTransferDto(
+                1L,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
 
         when(mapper.toEntity(input)).thenReturn(entity);
         when(repository.save(entity)).thenReturn(savedEntity);
@@ -154,13 +220,37 @@ class AccountTransferServiceImplTest {
     }
 
     @Test
+    @DisplayName("Обновление существующего перевода, успешно")
     void update_WhenTransferExists_ShouldUpdateAndReturnTransfer() {
         Long id = 1L;
-        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
-        AccountTransferDto input = new AccountTransferDto(null, 123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
-        AccountTransferEntity existingEntity = new AccountTransferEntity(id, 123456L, BigDecimal.valueOf(1000), "Payment", 1L);
-        AccountTransferEntity updatedEntity = new AccountTransferEntity(id, 123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
-        AccountTransferDto expected = new AccountTransferDto(id, 123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
+        AccountTransferDto input = new AccountTransferDto(
+                null,
+                123456L,
+                BigDecimal.valueOf(1500),
+                "Updated Payment",
+                1L
+        );
+        AccountTransferEntity existingEntity = new AccountTransferEntity(
+                id,
+                123456L,
+                BigDecimal.valueOf(1000),
+                "Payment",
+                1L
+        );
+        AccountTransferEntity updatedEntity = new AccountTransferEntity(
+                id,
+                123456L,
+                BigDecimal.valueOf(1500),
+                "Updated Payment",
+                1L
+        );
+        AccountTransferDto expected = new AccountTransferDto(
+                id,
+                123456L,
+                BigDecimal.valueOf(1500),
+                "Updated Payment",
+                1L
+        );
 
         when(repository.findById(id)).thenReturn(Optional.of(existingEntity));
         when(mapper.mergeToEntity(input, existingEntity)).thenReturn(updatedEntity);
@@ -175,14 +265,25 @@ class AccountTransferServiceImplTest {
     }
 
     @Test
+    @DisplayName("Обновление несуществующего перевода, ошибка")
     void update_WhenTransferNotExists_ShouldThrowException() {
         Long id = 999L;
-        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
-        AccountTransferDto input = new AccountTransferDto(null, 123456L, BigDecimal.valueOf(1500), "Updated Payment", 1L);
-        EntityNotFoundException exception = new EntityNotFoundException("Не найден перевод по номеру счета с ID " + id);
+        AccountTransferDto input = new AccountTransferDto(
+                null,
+                123456L,
+                BigDecimal.valueOf(1500),
+                "Updated Payment",
+                1L
+        );
+        EntityNotFoundException exception = new EntityNotFoundException(
+                "Не найден перевод по номеру счета с ID " + id
+        );
 
         when(repository.findById(id)).thenReturn(Optional.empty());
-        when(notFoundReturner.getEntityNotFoundException(id, "Не найден перевод по номеру счета с ID ")).thenReturn(exception);
+        when(notFoundReturner.getEntityNotFoundException(
+                eq(id),
+                eq("Не найден перевод по номеру счета с ID ")
+        )).thenReturn(exception);
 
         EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
             service.update(id, input);
@@ -191,5 +292,17 @@ class AccountTransferServiceImplTest {
         assertEquals(exception.getMessage(), thrown.getMessage());
         verify(repository, times(1)).findById(id);
         verify(repository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("Поиск всех переводов по пустому списку id, успешно")
+    void findAllById_WithEmptyList_ShouldReturnEmptyList() {
+        List<Long> ids = Arrays.asList();
+
+        List<AccountTransferDto> result = service.findAllById(ids);
+
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+        verify(repository, never()).findById(any());
     }
 }

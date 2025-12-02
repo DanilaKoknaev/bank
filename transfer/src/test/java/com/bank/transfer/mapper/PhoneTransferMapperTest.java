@@ -8,8 +8,10 @@ import org.mapstruct.factory.Mappers;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
-// TODO разверни импорты
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PhoneTransferMapperTest {
 
@@ -28,7 +30,7 @@ class PhoneTransferMapperTest {
         PhoneTransferEntity entity = mapper.toEntity(dto);
 
         assertNotNull(entity);
-        assertNull(entity.getId()); // id should be ignored
+        assertNull(entity.getId());
         assertEquals(dto.getPhoneNumber(), entity.getPhoneNumber());
         assertEquals(dto.getAmount(), entity.getAmount());
         assertEquals(dto.getPurpose(), entity.getPurpose());
@@ -58,7 +60,7 @@ class PhoneTransferMapperTest {
     @Test
     void mergeToEntity_ShouldMergeDtoToExistingEntityAndIgnoreId() {
         PhoneTransferDto dto = new PhoneTransferDto(
-                888L, // This should be ignored
+                888L,
                 79111223344L,
                 BigDecimal.valueOf(1200.00),
                 "Обновленный телефонный перевод",
@@ -66,7 +68,7 @@ class PhoneTransferMapperTest {
         );
 
         PhoneTransferEntity existingEntity = new PhoneTransferEntity(
-                10L, // This should be preserved
+                10L,
                 79000112233L,
                 BigDecimal.valueOf(500.00),
                 "Старый телефонный перевод",
@@ -76,8 +78,7 @@ class PhoneTransferMapperTest {
         PhoneTransferEntity result = mapper.mergeToEntity(dto, existingEntity);
 
         assertNotNull(result);
-        // TODO такие комментарии нужно удалять. Проверь во всех местах
-        assertEquals(10L, result.getId()); // Original ID should be preserved
+        assertEquals(10L, result.getId());
         assertEquals(dto.getPhoneNumber(), result.getPhoneNumber());
         assertEquals(dto.getAmount(), result.getAmount());
         assertEquals(dto.getPurpose(), result.getPurpose());
@@ -87,13 +88,25 @@ class PhoneTransferMapperTest {
     @Test
     void toDtoList_ShouldMapEntityListToDtoList() {
         PhoneTransferEntity entity1 = new PhoneTransferEntity(
-                1L, 79123456789L, BigDecimal.valueOf(100.00), "Мобильная связь", 101L
+                1L,
+                79123456789L,
+                BigDecimal.valueOf(100.00),
+                "Мобильная связь",
+                101L
         );
         PhoneTransferEntity entity2 = new PhoneTransferEntity(
-                2L, 79098765432L, BigDecimal.valueOf(200.00), "Интернет", 102L
+                2L,
+                79098765432L,
+                BigDecimal.valueOf(200.00),
+                "Интернет",
+                102L
         );
         PhoneTransferEntity entity3 = new PhoneTransferEntity(
-                3L, 79111223344L, BigDecimal.valueOf(300.00), "Такси", 103L
+                3L,
+                79111223344L,
+                BigDecimal.valueOf(300.00),
+                "Такси",
+                103L
         );
 
         List<PhoneTransferEntity> entities = Arrays.asList(entity1, entity2, entity3);
@@ -115,7 +128,11 @@ class PhoneTransferMapperTest {
     @Test
     void toDtoList_WithSingleEntity_ShouldReturnSingleDto() {
         PhoneTransferEntity entity = new PhoneTransferEntity(
-                1L, 79123456789L, BigDecimal.valueOf(100.00), "Тестовый перевод", 101L
+                1L,
+                79123456789L,
+                BigDecimal.valueOf(100.00),
+                "Тестовый перевод",
+                101L
         );
         List<PhoneTransferEntity> entities = Arrays.asList(entity);
 
@@ -161,7 +178,11 @@ class PhoneTransferMapperTest {
     @Test
     void mergeToEntity_WithNullDto_ShouldReturnTargetEntity() {
         PhoneTransferEntity existingEntity = new PhoneTransferEntity(
-                1L, 79123456789L, BigDecimal.valueOf(100.00), "Тестовый перевод", 101L
+                1L,
+                79123456789L,
+                BigDecimal.valueOf(100.00),
+                "Тестовый перевод",
+                101L
         );
 
         PhoneTransferEntity result = mapper.mergeToEntity(null, existingEntity);

@@ -7,8 +7,11 @@ import org.mapstruct.factory.Mappers;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-// TODO разверни импорты
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 class AuditMapperTest {
 

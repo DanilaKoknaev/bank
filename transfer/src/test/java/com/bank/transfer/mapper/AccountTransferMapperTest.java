@@ -8,8 +8,12 @@ import org.mapstruct.factory.Mappers;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
-// TODO разверни импорты
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 class AccountTransferMapperTest {
 
@@ -28,8 +32,7 @@ class AccountTransferMapperTest {
         AccountTransferEntity entity = mapper.toEntity(dto);
 
         assertNotNull(entity);
-        // TODO такие комментарии нужно удалять. Проверь во всех местах
-        assertNull(entity.getId()); // id should be ignored
+        assertNull(entity.getId());
         assertEquals(dto.getAccountNumber(), entity.getAccountNumber());
         assertEquals(dto.getAmount(), entity.getAmount());
         assertEquals(dto.getPurpose(), entity.getPurpose());
@@ -59,7 +62,7 @@ class AccountTransferMapperTest {
     @Test
     void mergeToEntity_ShouldMergeDtoToExistingEntityAndIgnoreId() {
         AccountTransferDto dto = new AccountTransferDto(
-                999L, // This should be ignored
+                999L,
                 702810700000098765L,
                 BigDecimal.valueOf(20000.00),
                 "Обновленный перевод между счетами",
@@ -67,7 +70,7 @@ class AccountTransferMapperTest {
         );
 
         AccountTransferEntity existingEntity = new AccountTransferEntity(
-                15L, // This should be preserved
+                15L,
                 702810800000011111L,
                 BigDecimal.valueOf(5000.00),
                 "Старый перевод",
@@ -77,7 +80,7 @@ class AccountTransferMapperTest {
         AccountTransferEntity result = mapper.mergeToEntity(dto, existingEntity);
 
         assertNotNull(result);
-        assertEquals(15L, result.getId()); // Original ID should be preserved
+        assertEquals(15L, result.getId());
         assertEquals(dto.getAccountNumber(), result.getAccountNumber());
         assertEquals(dto.getAmount(), result.getAmount());
         assertEquals(dto.getPurpose(), result.getPurpose());
@@ -86,15 +89,26 @@ class AccountTransferMapperTest {
 
     @Test
     void toDtoList_ShouldMapEntityListToDtoList() {
-        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AccountTransferEntity entity1 = new AccountTransferEntity(
-                1L, 702810100000011111L, BigDecimal.valueOf(1000.00), "Первый перевод", 101L
+                1L,
+                702810100000011111L,
+                BigDecimal.valueOf(1000.00),
+                "Первый перевод",
+                101L
         );
         AccountTransferEntity entity2 = new AccountTransferEntity(
-                2L, 702810200000022222L, BigDecimal.valueOf(2000.00), "Второй перевод", 102L
+                2L,
+                702810200000022222L,
+                BigDecimal.valueOf(2000.00),
+                "Второй перевод",
+                102L
         );
         AccountTransferEntity entity3 = new AccountTransferEntity(
-                3L, 702810300000033333L, BigDecimal.valueOf(3000.00), "Третий перевод", 103L
+                3L,
+                702810300000033333L,
+                BigDecimal.valueOf(3000.00),
+                "Третий перевод",
+                103L
         );
 
         List<AccountTransferEntity> entities = Arrays.asList(entity1, entity2, entity3);
@@ -146,9 +160,12 @@ class AccountTransferMapperTest {
 
     @Test
     void mergeToEntity_WithNullDto_ShouldReturnTargetEntity() {
-        // TODO разбей строки, чтобы не выходить за пределы стандартного экрана
         AccountTransferEntity existingEntity = new AccountTransferEntity(
-                1L, 702810100000011111L, BigDecimal.valueOf(1000.00), "Тестовый перевод", 101L
+                1L,
+                702810100000011111L,
+                BigDecimal.valueOf(1000.00),
+                "Тестовый перевод",
+                101L
         );
 
         AccountTransferEntity result = mapper.mergeToEntity(null, existingEntity);
