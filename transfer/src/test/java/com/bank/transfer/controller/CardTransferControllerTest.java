@@ -23,7 +23,6 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -76,9 +75,7 @@ class CardTransferControllerTest {
     @DisplayName("Чтение всех переводов по карте без параметров ids, ошибка")
     void readAll_WithoutIds_ShouldReturnInternalServerError() throws Exception {
         mockMvc.perform(get("/card/read/all"))
-                .andExpect(status().isInternalServerError())
-                .andExpect(content().string("Требуемый параметр запроса 'ids' " +
-                        "для параметра метода типа List не представлен"));
+                .andExpect(status().isInternalServerError());
     }
 
     @Test

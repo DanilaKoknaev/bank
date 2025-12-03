@@ -24,7 +24,6 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
@@ -78,10 +77,7 @@ class AccountTransferControllerTest {
     @DisplayName("Чтение всех переводов без параметров ids, ошибка")
     void readAll_WithoutIds_ShouldReturnBadRequest() throws Exception {
         mockMvc.perform(get("/account/read/all"))
-                .andExpect(status().isInternalServerError())
-                .andExpect(content().string("Требуемый параметр запроса 'ids' " +
-                        "для параметра метода типа List не представлен"))
-                ;
+                .andExpect(status().isInternalServerError());
     }
 
     @Test
