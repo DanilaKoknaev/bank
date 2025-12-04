@@ -11,3 +11,4 @@ public class ProfileApplication {
         SpringApplication.run(ProfileApplication.class, args);
     }
 }
+
