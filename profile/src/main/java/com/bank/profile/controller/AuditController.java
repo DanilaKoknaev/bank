@@ -25,7 +25,7 @@ public class AuditController {
      * @return {@link ResponseEntity<AuditDto>}
      */
     @GetMapping("/{id}")
-    public AuditDto read(@PathVariable("id") Long id) {
-        return service.findById(id);
+    public ResponseEntity<AuditDto> read(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(service.findById(id));
     }
 }
