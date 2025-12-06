@@ -1,6 +1,10 @@
 package com.bank.transfer.dto.feignProfileDTO;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 

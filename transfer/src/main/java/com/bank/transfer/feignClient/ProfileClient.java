@@ -12,9 +12,9 @@ import java.util.List;
  * Feign Client для микросервиса profile
  */
 @FeignClient(
-        name = "profile-app",  // имя из spring.application.name
-        url = "${feign.client.profile.url}",  // оставляем настраиваемым
-        path = "/api/profile"  // ⬅️ ДОБАВИТЬ ЭТО! Важный префикс!
+        name = "profile-app",
+        url = "${feign.client.profile.url}",
+        path = "/api/profile"
 )
 public interface ProfileClient {
 

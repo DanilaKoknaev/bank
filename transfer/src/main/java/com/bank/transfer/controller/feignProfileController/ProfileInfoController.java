@@ -29,7 +29,7 @@ public class ProfileInfoController {
      */
     @GetMapping("/account-details/{id}")
     public ResponseEntity<AccountDetailsIdDto> getAccountDetailsById(@PathVariable("id") Long id) {
-        AccountDetailsIdDto accountDetails = profileInfoService.getAccountDetailsInfo(id);
+        final AccountDetailsIdDto accountDetails = profileInfoService.getAccountDetailsInfo(id);
         return ResponseEntity.ok(accountDetails);
     }
 
@@ -40,7 +40,7 @@ public class ProfileInfoController {
      */
     @GetMapping("/account-details/batch")
     public ResponseEntity<List<AccountDetailsIdDto>> getAccountDetailsBatch(@RequestParam List<Long> ids) {
-        List<AccountDetailsIdDto> accountDetailsList = profileInfoService.getAccountDetailsInfoBatch(ids);
+        final List<AccountDetailsIdDto> accountDetailsList = profileInfoService.getAccountDetailsInfoBatch(ids);
         return ResponseEntity.ok(accountDetailsList);
     }
 }
