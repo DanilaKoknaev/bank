@@ -45,7 +45,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
             return profileClient.getAccountDetailsBatch(ids);
         } catch (Exception e) {
             log.error("Error getting AccountDetails info for IDs: {}", ids, e);
-            throw new RuntimeException("Error getting AccountDetails info for IDs from profile", e);
+            throw new RuntimeException("Не удалось получить информацию из микросервиса profile по списку", e);
         }
     }
 }
