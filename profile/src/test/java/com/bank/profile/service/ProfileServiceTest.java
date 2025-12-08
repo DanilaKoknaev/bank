@@ -3,7 +3,7 @@ package com.bank.profile.service;
 import com.bank.profile.dto.AccountDto;
 import com.bank.profile.dto.ProfileDto;
 import com.bank.profile.entity.ProfileEntity;
-import com.bank.profile.feign.AccountFeignClient; // Добавлен импорт Feign клиента
+import com.bank.profile.feign.AccountFeignClient;
 import com.bank.profile.mapper.ProfileMapper;
 import com.bank.profile.repository.ProfileRepository;
 import com.bank.profile.service.impl.ProfileServiceImp;
@@ -14,7 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import javax.persistence.EntityNotFoundException;
-import java.math.BigDecimal; // Импорт для BigDecimal
+import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
