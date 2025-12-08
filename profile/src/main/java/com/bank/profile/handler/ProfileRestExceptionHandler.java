@@ -22,3 +22,5 @@ public class ProfileRestExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 }
+
+

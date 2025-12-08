@@ -17,9 +17,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
-/**
- * Entity для таблицы profile
- */
 @Getter
 @Setter
 @Entity
@@ -48,6 +45,9 @@ public class ProfileEntity {
 
     @Column(name = "snils")
     private Long snils;
+
+    @Column(name = "account_id")
+    private Long accountId;
 
     @OneToOne(optional = false,
             cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})

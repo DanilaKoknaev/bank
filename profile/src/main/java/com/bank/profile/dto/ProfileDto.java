@@ -1,6 +1,5 @@
 package com.bank.profile.dto;
 
-import com.bank.profile.entity.ProfileEntity;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -10,9 +9,6 @@ import lombok.ToString;
 
 import java.io.Serializable;
 
-/**
- * ДТО для сущности {@link ProfileEntity}
- */
 @Getter
 @Setter
 @ToString
@@ -29,4 +25,6 @@ public class ProfileDto implements Serializable {
     private Long snils;
     private PassportDto passport;
     private ActualRegistrationDto actualRegistration;
+
+    private AccountDto account;
 }
