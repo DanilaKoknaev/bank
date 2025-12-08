@@ -22,6 +22,8 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class AccountTransferDto implements Serializable {
+    //TODO между полями либо везде должны быть пустые строки, либо нигде их не должно быть.
+    // То же относится ко всем классам
 
     Long id;
 

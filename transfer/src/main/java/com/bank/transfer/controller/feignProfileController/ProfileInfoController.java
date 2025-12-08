@@ -27,6 +27,7 @@ public class ProfileInfoController {
      * @param id идентификатор AccountDetails
      * @return {@link AccountDetailsIdDto}
      */
+    //TODO часть урла /account-details можно вынести в общую часть
     @GetMapping("/account-details/{id}")
     public ResponseEntity<AccountDetailsIdDto> getAccountDetailsById(@PathVariable("id") Long id) {
         final AccountDetailsIdDto accountDetails = profileInfoService.getAccountDetailsInfo(id);

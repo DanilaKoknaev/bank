@@ -1,5 +1,5 @@
 package com.bank.transfer.dto.feignProfileDTO;
-
+//TODO лишние пустые строки
 
 
 import lombok.AllArgsConstructor;
@@ -9,7 +9,7 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
-
+//TODO лишняя пустая строка
 
 @Getter
 @Setter

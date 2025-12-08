@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-
+//TODO лишняя пустая строка
 
 @Getter
 @Setter
