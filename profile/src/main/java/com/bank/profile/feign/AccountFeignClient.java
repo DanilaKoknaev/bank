@@ -18,7 +18,7 @@ public interface AccountFeignClient {
      * Получение AccountDto по ID
      * @param accountId идентификатор Account
      * @return AccountDto
-     */
+     */// TODO общую часть урла у запросов стоит вынести в аннотацию над классом
     @GetMapping("/api/account/{accountId}")
     AccountDto getAccountById(@PathVariable("accountId") Long accountId);
 
@@ -28,5 +28,6 @@ public interface AccountFeignClient {
      * @return список AccountDto
      */
     @GetMapping("/api/account/by-ids")
+    // TODO не хватает проблема перед List<Long>
     List<AccountDto> getAccountByIds(@RequestParam("accountIds")List<Long> accountIds);
 }

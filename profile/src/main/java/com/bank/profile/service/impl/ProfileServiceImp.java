@@ -27,6 +27,8 @@ public class ProfileServiceImp implements ProfileService {
 
     @Override
     @Transactional
+    // TODO тут вместо доработки текущего метода надо будет сделать новый отдельный сервис и
+    //  в нем методы для получения данных. А тут вернуть все как было, т.к. твои сущности и ДТО не должны быть изменены
     public ProfileDto findById(Long id) {
         final ProfileEntity profileEntity = profileRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Profile not found by id: " + id));
