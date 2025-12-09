@@ -17,7 +17,7 @@ import java.util.List;
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/profile-info")
+@RequestMapping("/profile-info/account-details")
 public class ProfileInfoController {
 
     private final ProfileInfoService profileInfoService;
@@ -27,8 +27,7 @@ public class ProfileInfoController {
      * @param id идентификатор AccountDetails
      * @return {@link AccountDetailsIdDto}
      */
-    //TODO часть урла /account-details можно вынести в общую часть
-    @GetMapping("/account-details/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<AccountDetailsIdDto> getAccountDetailsById(@PathVariable("id") Long id) {
         final AccountDetailsIdDto accountDetails = profileInfoService.getAccountDetailsInfo(id);
         return ResponseEntity.ok(accountDetails);
@@ -39,7 +38,7 @@ public class ProfileInfoController {
      * @param ids список идентификаторов
      * @return список {@link AccountDetailsIdDto}
      */
-    @GetMapping("/account-details/batch")
+    @GetMapping("/batch")
     public ResponseEntity<List<AccountDetailsIdDto>> getAccountDetailsBatch(@RequestParam List<Long> ids) {
         final List<AccountDetailsIdDto> accountDetailsList = profileInfoService.getAccountDetailsInfoBatch(ids);
         return ResponseEntity.ok(accountDetailsList);
