@@ -29,6 +29,6 @@ public class ProfileDto implements Serializable {
     private Long snils;
     private PassportDto passport;
     private ActualRegistrationDto actualRegistration;
-
+    // TODO сюда не нужно добавлять новые поля
     private AccountDto account;
 }

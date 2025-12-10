@@ -28,6 +28,7 @@ import javax.persistence.Table;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "profile", schema = "profile")
+// TODO тут джавадок нужно вернуть
 public class ProfileEntity {
 
     @Id
@@ -48,7 +49,7 @@ public class ProfileEntity {
 
     @Column(name = "snils")
     private Long snils;
-
+    // TODO не нужно у себя в сущность записывать айди записи из аккаунта, нужно удалить новое лишнее поле
     @Column(name = "account_id")
     private Long accountId;
 
