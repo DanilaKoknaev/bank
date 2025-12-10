@@ -22,3 +22,7 @@ spring:
     change-log: db/changelog/db.changelog-master.yaml
     enabled: true
     drop-first: false
+feign:
+  client:
+    profile:
+      url: http://localhost:8089
