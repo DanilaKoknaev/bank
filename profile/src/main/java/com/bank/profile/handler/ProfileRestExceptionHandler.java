@@ -35,3 +35,4 @@ public class ProfileRestExceptionHandler {
         return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
     }
 }
+
