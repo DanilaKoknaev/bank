@@ -157,7 +157,6 @@
 				<version>${checkstyle-maven-plugin.version}</version>
 				<configuration>
 					<configLocation>checkstyle.xml</configLocation>
-					<suppressionsLocation>checkstyle-suppressions.xml</suppressionsLocation>
 					<sourceDirectories>${project.build.sourceDirectory}</sourceDirectories>
 				</configuration>
 				<executions>

@@ -1,5 +1,6 @@
 package com.bank.profile.dto;
 
+import com.bank.profile.entity.ProfileEntity;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -9,6 +10,9 @@ import lombok.ToString;
 
 import java.io.Serializable;
 
+/**
+ * ДТО для сущности {@link ProfileEntity}
+ */
 @Getter
 @Setter
 @ToString

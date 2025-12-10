@@ -7,15 +7,19 @@ import com.bank.profile.feign.AccountFeignClient;
 import com.bank.profile.mapper.ProfileMapper;
 import com.bank.profile.repository.ProfileRepository;
 import com.bank.profile.service.ProfileService;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
 import javax.transaction.Transactional;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * Реализация сервиса для {@link ProfileEntity}
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -28,15 +32,15 @@ public class ProfileServiceImp implements ProfileService {
     @Override
     @Transactional
     public ProfileDto findById(Long id) {
-        final ProfileEntity profileEntity = profileRepository.findById(id)
+        ProfileEntity profileEntity = profileRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Profile not found by id: " + id));
-        final ProfileDto profileDto = profileMapper.toDto(profileEntity);
+        ProfileDto profileDto = profileMapper.toDto(profileEntity);
 
-        final Long accountId = profileEntity.getAccountId();
+        Long accountId = profileEntity.getAccountId();
 
-        if (accountId != null) {
+        if(accountId != null) {
             try {
-                final AccountDto accountDto = accountFeignClient.getAccountById(accountId);
+                AccountDto accountDto = accountFeignClient.getAccountById(accountId);
                 profileDto.setAccount(accountDto);
             } catch (Exception e) {
                 log.error("Error fetching account details for account ID: {}", accountId, e);
@@ -47,35 +51,10 @@ public class ProfileServiceImp implements ProfileService {
 
     @Override
     @Transactional
-    public List<ProfileDto> findAllById(List<Long> ids) {
-        return profileRepository.findAllById(ids).stream()
-                .map(profileMapper::toDto)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    @Transactional
     public ProfileDto save(ProfileDto profileDto) {
-        final ProfileEntity profileEntity = profileMapper.toEntity(profileDto);
+        ProfileEntity profileEntity = profileMapper.toEntity(profileDto);
         profileRepository.save(profileEntity);
         return profileMapper.toDto(profileEntity);
-    }
-
-    @Override
-    @Transactional
-    public ProfileDto update(Long id, ProfileDto profileDto) {
-        final ProfileEntity existingProfile = profileRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Profile not found for update by id: " + id));
-
-        existingProfile.setPhoneNumber(profileDto.getPhoneNumber());
-        existingProfile.setEmail(profileDto.getEmail());
-        existingProfile.setNameOnCard(profileDto.getNameOnCard());
-        existingProfile.setInn(profileDto.getInn());
-        existingProfile.setSnils(profileDto.getSnils());
-        existingProfile.setAccountId(profileDto.getAccount().getId());
-
-        final ProfileEntity updatedProfile = profileRepository.save(existingProfile);
-        return profileMapper.toDto(updatedProfile);
     }
 
     @Override

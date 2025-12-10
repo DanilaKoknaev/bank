@@ -5,6 +5,9 @@ import com.bank.profile.entity.ProfileEntity;
 
 import java.util.List;
 
+/**
+ * Сервис {@link ProfileEntity} {@link ProfileDto}
+ */
 public interface ProfileService {
 
     /**
@@ -31,9 +34,4 @@ public interface ProfileService {
      * @return {@link ProfileDto}
      */
     ProfileDto update(Long id, ProfileDto profile);
-
-    /**
-     * @param id технический идентификатор {@link ProfileEntity}
-     */
-    void delete(Long id);
 }
