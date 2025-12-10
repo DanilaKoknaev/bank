@@ -10,10 +10,12 @@ import java.math.BigDecimal;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-// TODO тебе надо полностью задублировать у себя AccountDetailsDto, сейчас у тебя она обрезанная
 public class AccountDto implements Serializable {
     private Long id;
-    private Long userId;
-    private String accountNumber;
-    private BigDecimal balance;
+    private Long passportId;
+    private Long accountNumber;
+    private Long bankDetailsId;
+    private BigDecimal money;
+    private Boolean negativeBalance;
+    private Long profileId;
 }
