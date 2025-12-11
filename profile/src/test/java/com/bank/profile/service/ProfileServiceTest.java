@@ -126,7 +126,7 @@ class ProfileServiceTest {
         List<ProfileDto> dtos = List.of(dto);
 
         when(repository.findAllById(ids)).thenReturn(entities);
-        when(mapper.toDto(entity)).thenReturn(dto); // Мокаем toDto для каждого элемента
+        when(mapper.toDto(entity)).thenReturn(dto);
 
         List<ProfileDto> result = service.findAllById(ids);
 

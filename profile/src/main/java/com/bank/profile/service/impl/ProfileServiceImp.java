@@ -27,7 +27,6 @@ public class ProfileServiceImp implements ProfileService {
 
     private final ProfileRepository profileRepository;
     private final ProfileMapper profileMapper;
-    // AccountFeignClient больше не нужен здесь, он перенесен в ProfileAccountDetailsServiceImpl
 
     /**
      * @param id технический идентификатор для {@link ProfileEntity}.
