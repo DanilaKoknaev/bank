@@ -30,6 +30,7 @@ public class ProfileRestExceptionHandler {
      * @param e Перехваченное исключение EntityNotFoundException.
      * @return ResponseEntity с сообщением об ошибке и статусом 404 Not Found.
      */
+    // TODO про это исключение и общий хендлер уже писала, нет смысла его себе добавлять, когда оно уже есть
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<String> handleEntityNotFoundException(EntityNotFoundException e) {
         return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);

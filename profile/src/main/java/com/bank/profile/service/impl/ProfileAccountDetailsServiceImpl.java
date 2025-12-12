@@ -25,6 +25,8 @@ public class ProfileAccountDetailsServiceImpl implements ProfileAccountDetailsSe
     AccountFeignClient accountFeignClient;
 
     @Override
+    // TODO не вижу контроллера нового, в котором используются эти методы и
+    //  через который можно проверить работоспособность
     public Optional<AccountDto> getAccountDetailsById(Long accountId) {
         try {
             return Optional.ofNullable(accountFeignClient.getAccountById(accountId));

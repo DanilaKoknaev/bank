@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ProfileServiceImp implements ProfileService {
-
+// TODO у тебя аннотация уже стоит, тут не нужно модификаторы
     private final ProfileRepository profileRepository;
     private final ProfileMapper profileMapper;
 
@@ -33,6 +33,7 @@ public class ProfileServiceImp implements ProfileService {
      * @return {@link ProfileDto}.
      */
     @Override
+    // TODO на операции чтения транзакции никогда не вешаются. Нужно убрать
     @Transactional
     public ProfileDto findById(Long id) {
         final ProfileEntity profile = profileRepository.findById(id).orElseThrow(
