@@ -33,7 +33,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
             return result;
         } catch (Exception e) {
             log.error("Error getting AccountDetails info for ID: {}", id, e);
-            throw new RuntimeException("Не удалось получить информацию из микросервиса profile", e);
+            throw new RuntimeException("Не удалось получить информацию из микросервиса profile для ID", e);
         }
     }
 
@@ -52,7 +52,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
             return result;
         } catch (Exception e) {
             log.error("Error getting AccountDetails info for IDs: {}", ids, e);
-            throw new RuntimeException("Не удалось получить информацию из микросервиса profile", e);
+            throw new RuntimeException("Не удалось получить информацию из микросервиса profile для IDs", e);
         }
     }
 }
