@@ -13,6 +13,9 @@ management:
       exposure:
         include: '*'
 spring:
+  cache:
+    type: simple
+    cache-names: profileCache
   datasource:
     url: jdbc:postgresql://localhost:5434/postgres
     username: user
@@ -26,3 +29,7 @@ feign:
   client:
     profile:
       url: http://localhost:8089
+logging:
+  level:
+    org.springframework.cache: TRACE
+    com.bank.transfer.service.feingProfileService.impl: DEBUG

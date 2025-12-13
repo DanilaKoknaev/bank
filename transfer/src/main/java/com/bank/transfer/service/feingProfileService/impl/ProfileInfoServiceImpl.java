@@ -5,6 +5,7 @@ import com.bank.transfer.feignClient.ProfileClient;
 import com.bank.transfer.service.feingProfileService.ProfileInfoService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -18,6 +19,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
     private final ProfileClient profileClient;
 
     @Override
+    @Cacheable(value = "profileCache", key = "#id")
     public AccountDetailsIdDto getAccountDetailsInfo(Long id) {
         if (id == null) {
             log.warn("Attempt to get AccountDetails with null ID");
@@ -25,8 +27,10 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         }
 
         try {
-            log.info("Getting AccountDetails info for ID: {}", id);
-            return profileClient.getAccountDetailsById(id);
+            log.info("Cache MISS - Fetching from Profile service for ID: {}", id);
+            final AccountDetailsIdDto result = profileClient.getAccountDetailsById(id);
+            log.info("Successfully fetched data for ID: {}", id);
+            return result;
         } catch (Exception e) {
             log.error("Error getting AccountDetails info for ID: {}", id, e);
             throw new RuntimeException("Не удалось получить информацию из микросервиса profile", e);
@@ -34,6 +38,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
     }
 
     @Override
+    @Cacheable(value = "profileCache", key = "'batch_' + #ids.hashCode()")
     public List<AccountDetailsIdDto> getAccountDetailsInfoBatch(List<Long> ids) {
         if (ids == null || ids.isEmpty()) {
             log.warn("Attempt to get AccountDetails with empty ID list");
@@ -41,11 +46,13 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         }
 
         try {
-            log.info("Getting AccountDetails info for IDs: {}", ids);
-            return profileClient.getAccountDetailsBatch(ids);
+            log.info("Cache MISS - Fetching batch from Profile service for IDs: {}", ids);
+            final List<AccountDetailsIdDto> result = profileClient.getAccountDetailsBatch(ids);
+            log.info("Successfully fetched batch data for {} IDs", ids.size());
+            return result;
         } catch (Exception e) {
             log.error("Error getting AccountDetails info for IDs: {}", ids, e);
-            throw new RuntimeException("Не удалось получить информацию из микросервиса profile по списку", e);
+            throw new RuntimeException("Не удалось получить информацию из микросервиса profile", e);
         }
     }
 }
