@@ -32,14 +32,13 @@ public class TransferApplication {
         final javax.cache.CacheManager jcacheCacheManager = Caching.getCachingProvider()
                 .getCacheManager();
 
-        // Проверяем, существует ли уже кеш
         if (jcacheCacheManager.getCache(PROFILE_CACHE) == null) {
             final Configuration<Object, Object> configuration = new MutableConfiguration<Object, Object>()
                     .setTypes(Object.class, Object.class)
                     .setStoreByValue(false)
                     .setExpiryPolicyFactory(
                             CreatedExpiryPolicy.factoryOf(
-                                    new Duration(TimeUnit.DAYS, 5)  // 5 дней TTL
+                                    new Duration(TimeUnit.DAYS, 5)
                             )
                     )
                     .setStatisticsEnabled(true);
