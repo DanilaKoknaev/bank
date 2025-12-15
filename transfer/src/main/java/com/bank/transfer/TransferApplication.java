@@ -27,6 +27,8 @@ public class TransferApplication {
         SpringApplication.run(TransferApplication.class, args);
     }
 
+    // TODO этот бин-конфиг стоит вынести в отдельный класс,
+    //  создав для него пакет util либо config на уровне с другими пакетами
     @Bean
     public CacheManager cacheManager() {
         final javax.cache.CacheManager jcacheCacheManager = Caching.getCachingProvider()
