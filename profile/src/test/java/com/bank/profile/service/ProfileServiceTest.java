@@ -120,11 +120,13 @@ class ProfileServiceTest {
     @DisplayName("Поиск всех Profile по списку id, успешно")
     void findAllById_shouldReturnProfiles() {
         List<Long> ids = List.of(1L, 2L);
-        List<ProfileEntity> entities = List.of(new ProfileEntity());
-        List<ProfileDto> dtos = List.of(new ProfileDto());
+        ProfileEntity entity = new ProfileEntity();
+        ProfileDto dto = new ProfileDto();
+        List<ProfileEntity> entities = List.of(entity);
+        List<ProfileDto> dtos = List.of(dto);
 
         when(repository.findAllById(ids)).thenReturn(entities);
-        when(mapper.toDtoList(entities)).thenReturn(dtos);
+        when(mapper.toDto(entity)).thenReturn(dto);
 
         List<ProfileDto> result = service.findAllById(ids);
 
