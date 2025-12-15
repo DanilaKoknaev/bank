@@ -8,22 +8,25 @@ import com.bank.profile.service.ProfileService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityNotFoundException;
 import javax.transaction.Transactional;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Реализация для {@link ProfileService}
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ProfileServiceImp implements ProfileService {
 
-    ProfileRepository repository;
-    ProfileMapper mapper;
+    ProfileRepository profileRepository;
+    ProfileMapper profileMapper;
 
     /**
      * @param id технический идентификатор для {@link ProfileEntity}.
@@ -31,10 +34,10 @@ public class ProfileServiceImp implements ProfileService {
      */
     @Override
     public ProfileDto findById(Long id) {
-        final ProfileEntity profile = repository.findById(id).orElseThrow(
+        final ProfileEntity profile = profileRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("profile с данным id не найден!")
         );
-        return mapper.toDto(profile);
+        return profileMapper.toDto(profile);
     }
 
     /**
@@ -44,26 +47,26 @@ public class ProfileServiceImp implements ProfileService {
     @Override
     @Transactional
     public ProfileDto save(ProfileDto profileDto) {
-        final ProfileEntity profile = repository.save(mapper.toEntity(profileDto));
-
-        return mapper.toDto(profile);
+        final ProfileEntity profileEntity = profileMapper.toEntity(profileDto);
+        profileRepository.save(profileEntity);
+        return profileMapper.toDto(profileEntity);
     }
 
     /**
+     * @param id технический идентификатор для {@link ProfileEntity}.
      * @param profileDto {@link ProfileDto}.
      * @return {@link ProfileDto}.
      */
     @Override
     @Transactional
     public ProfileDto update(Long id, ProfileDto profileDto) {
-        final ProfileEntity profileEntityById = repository.findById(id).orElseThrow(
+        final ProfileEntity profileEntityById = profileRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("Обновление невозможно, profile не найден!")
         );
-        final ProfileEntity profile = repository.save(
-                mapper.mergeToEntity(profileDto, profileEntityById)
+        final ProfileEntity updatedProfile = profileRepository.save(
+                profileMapper.mergeToEntity(profileDto, profileEntityById)
         );
-
-        return mapper.toDto(profile);
+        return profileMapper.toDto(updatedProfile);
     }
 
     /**
@@ -72,9 +75,18 @@ public class ProfileServiceImp implements ProfileService {
      */
     @Override
     public List<ProfileDto> findAllById(List<Long> ids) {
-        final List<ProfileEntity> profileEntities = repository.findAllById(ids);
+        return profileRepository.findAllById(ids).stream()
+                .map(profileMapper::toDto)
+                .collect(Collectors.toList());
+    }
 
-
-        return mapper.toDtoList(profileEntities);
+    /**
+     * Удаляет профиль по его идентификатору.
+     * @param id технический идентификатор для {@link ProfileEntity}.
+     */
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        profileRepository.deleteById(id);
     }
 }

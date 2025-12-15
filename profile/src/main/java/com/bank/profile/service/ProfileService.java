@@ -34,4 +34,10 @@ public interface ProfileService {
      * @return {@link ProfileDto}
      */
     ProfileDto update(Long id, ProfileDto profile);
+
+    /**
+     * Удаляет профиль по его идентификатору.
+     * @param id технический идентификатор для {@link ProfileEntity}.
+     */
+    void delete(Long id);
 }
