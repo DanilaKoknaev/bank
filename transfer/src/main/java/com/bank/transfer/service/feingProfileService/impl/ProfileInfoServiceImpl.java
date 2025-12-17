@@ -29,14 +29,15 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
     private static final String CACHE_MISS = "CACHE_MISS";
     private static final String CACHE_NULL = "CACHE_NULL";
     private static final String CACHE_EMPTY = "CACHE_EMPTY";
-    private static final String CACHE_NOT_FOUND = "CACHE_NOT_FOUND";
+    private static final String PROFILE_CACHE_NAME = "profileCache";
+    private static final String BATCH_PREFIX = "batch_";
 
     private final ProfileClient profileClient;
     private final KafkaProducerService kafkaProducerService;
     private final CacheManager cacheManager;
 
     @Override
-    public AccountDetailsIdDto getAccountDetailsInfo(Long id) {
+    public AccountDetailsIdDto getAccountDetailsInfo(final Long id) {
         final LocalDateTime startTime = LocalDateTime.now();
 
         if (id == null) {
@@ -53,6 +54,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
                 cacheStatus = CACHE_HIT;
                 log.info("Cache HIT - Data retrieved from cache for ID: {}", id);
             }
+
             if (result == null) {
                 log.info("Cache MISS - Fetching from Profile service for ID: {}", id);
                 result = executeFeignCall(id);
@@ -60,19 +62,20 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
                 saveToCache(id, result);
             }
 
-            long duration = calculateDuration(startTime);
+            final long duration = calculateDuration(startTime);
             sendKafkaSuccessEvent(id, cacheStatus, duration);
+
             return result;
 
         } catch (Exception e) {
-            long duration = calculateDuration(startTime);
+            final long duration = calculateDuration(startTime);
             handleSingleError(id, e, duration, cacheStatus);
             throw e;
         }
     }
 
     @Override
-    public List<AccountDetailsIdDto> getAccountDetailsInfoBatch(List<Long> ids) {
+    public List<AccountDetailsIdDto> getAccountDetailsInfoBatch(final List<Long> ids) {
         final LocalDateTime startTime = LocalDateTime.now();
 
         if (ids == null || ids.isEmpty()) {
@@ -82,7 +85,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
 
         String cacheStatus = CACHE_MISS;
         List<AccountDetailsIdDto> result = null;
-        String cacheKey = "batch_" + ids.hashCode();
+        final String cacheKey = BATCH_PREFIX + ids.hashCode();
 
         try {
             result = getBatchFromCache(ids);
@@ -95,27 +98,26 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
                 log.info("Cache MISS - Fetching batch from Profile service for IDs: {}", ids);
                 result = executeBatchFeignCall(ids);
                 log.info("Successfully fetched batch data for {} IDs", ids.size());
-
                 saveBatchToCache(ids, result);
             }
 
-            long duration = calculateDuration(startTime);
+            final long duration = calculateDuration(startTime);
             sendBatchKafkaSuccessEvent(ids, cacheStatus, duration);
 
             return result;
 
         } catch (Exception e) {
-            long duration = calculateDuration(startTime);
+            final long duration = calculateDuration(startTime);
             handleBatchError(ids, e, duration, cacheStatus);
             throw e;
         }
     }
 
-    private AccountDetailsIdDto getFromCache(Long id) {
+    private AccountDetailsIdDto getFromCache(final Long id) {
         try {
-            Cache cache = cacheManager.getCache("profileCache");
+            final Cache cache = cacheManager.getCache(PROFILE_CACHE_NAME);
             if (cache != null) {
-                Cache.ValueWrapper cachedValue = cache.get(id);
+                final Cache.ValueWrapper cachedValue = cache.get(id);
                 if (cachedValue != null) {
                     return (AccountDetailsIdDto) cachedValue.get();
                 }
@@ -126,12 +128,12 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         return null;
     }
 
-    private List<AccountDetailsIdDto> getBatchFromCache(List<Long> ids) {
+    private List<AccountDetailsIdDto> getBatchFromCache(final List<Long> ids) {
         try {
-            Cache cache = cacheManager.getCache("profileCache");
+            final Cache cache = cacheManager.getCache(PROFILE_CACHE_NAME);
             if (cache != null) {
-                String cacheKey = "batch_" + ids.hashCode();
-                Cache.ValueWrapper cachedValue = cache.get(cacheKey);
+                final String cacheKey = BATCH_PREFIX + ids.hashCode();
+                final Cache.ValueWrapper cachedValue = cache.get(cacheKey);
                 if (cachedValue != null) {
                     return (List<AccountDetailsIdDto>) cachedValue.get();
                 }
@@ -142,9 +144,9 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         return null;
     }
 
-    private void saveToCache(Long id, AccountDetailsIdDto data) {
+    private void saveToCache(final Long id, final AccountDetailsIdDto data) {
         try {
-            Cache cache = cacheManager.getCache("profileCache");
+            final Cache cache = cacheManager.getCache(PROFILE_CACHE_NAME);
             if (cache != null && data != null) {
                 cache.put(id, data);
                 log.debug("Data saved to cache for ID: {}", id);
@@ -154,11 +156,11 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         }
     }
 
-    private void saveBatchToCache(List<Long> ids, List<AccountDetailsIdDto> data) {
+    private void saveBatchToCache(final List<Long> ids, final List<AccountDetailsIdDto> data) {
         try {
-            Cache cache = cacheManager.getCache("profileCache");
+            final Cache cache = cacheManager.getCache(PROFILE_CACHE_NAME);
             if (cache != null && data != null) {
-                String cacheKey = "batch_" + ids.hashCode();
+                final String cacheKey = BATCH_PREFIX + ids.hashCode();
                 cache.put(cacheKey, data);
                 log.debug("Batch data saved to cache for IDs: {}", ids);
             }
@@ -167,11 +169,11 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         }
     }
 
-    private AccountDetailsIdDto executeFeignCall(Long id) {
+    private AccountDetailsIdDto executeFeignCall(final Long id) {
         return profileClient.getAccountDetailsById(id);
     }
 
-    private List<AccountDetailsIdDto> executeBatchFeignCall(List<Long> ids) {
+    private List<AccountDetailsIdDto> executeBatchFeignCall(final List<Long> ids) {
         return profileClient.getAccountDetailsBatch(ids);
     }
 
@@ -190,7 +192,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         );
     }
 
-    private void sendKafkaSuccessEvent(Long id, String cacheStatus, long duration) {
+    private void sendKafkaSuccessEvent(final Long id, final String cacheStatus, final long duration) {
         kafkaProducerService.sendFeignCallEvent(
                 PROFILE_CLIENT,
                 GET_BY_ID_METHOD,
@@ -203,7 +205,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         log.info("✅ Feign call completed in {} ms (cache: {})", duration, cacheStatus);
     }
 
-    private void sendBatchKafkaSuccessEvent(List<Long> ids, String cacheStatus, long duration) {
+    private void sendBatchKafkaSuccessEvent(final List<Long> ids, final String cacheStatus, final long duration) {
         kafkaProducerService.sendFeignCallEvent(
                 PROFILE_CLIENT,
                 GET_BATCH_METHOD,
@@ -216,17 +218,19 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         log.info("✅ Batch feign call completed in {} ms (cache: {})", duration, cacheStatus);
     }
 
-    private void handleSingleError(Long id, Exception e, long duration, String cacheStatus) {
+    private void handleSingleError(final Long id, final Exception e, final long duration, final String cacheStatus) {
         log.error("Error getting AccountDetails info for ID: {}", id, e);
         sendKafkaErrorEvent(id, cacheStatus, duration, e.getMessage());
     }
 
-    private void handleBatchError(List<Long> ids, Exception e, long duration, String cacheStatus) {
+    private void handleBatchError(final List<Long> ids, final Exception e,
+                                  final long duration, final String cacheStatus) {
         log.error("Error getting AccountDetails info for IDs: {}", ids, e);
         sendBatchKafkaErrorEvent(ids, cacheStatus, duration, e.getMessage());
     }
 
-    private void sendKafkaErrorEvent(Long id, String cacheStatus, long duration, String errorMessage) {
+    private void sendKafkaErrorEvent(final Long id, final String cacheStatus,
+                                     final long duration, final String errorMessage) {
         kafkaProducerService.sendFeignCallEvent(
                 PROFILE_CLIENT,
                 GET_BY_ID_METHOD,
@@ -239,8 +243,8 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         log.error("❌ Feign call failed in {} ms (cache: {})", duration, cacheStatus);
     }
 
-    private void sendBatchKafkaErrorEvent(Object requestData, String cacheStatus,
-                                          long duration, String errorMessage) {
+    private void sendBatchKafkaErrorEvent(final Object requestData, final String cacheStatus,
+                                          final long duration, final String errorMessage) {
         kafkaProducerService.sendFeignCallEvent(
                 PROFILE_CLIENT,
                 GET_BATCH_METHOD,
@@ -253,7 +257,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         log.error("❌ Batch feign call failed in {} ms (cache: {})", duration, cacheStatus);
     }
 
-    private long calculateDuration(LocalDateTime startTime) {
+    private long calculateDuration(final LocalDateTime startTime) {
         return java.time.Duration.between(startTime, LocalDateTime.now()).toMillis();
     }
 }
