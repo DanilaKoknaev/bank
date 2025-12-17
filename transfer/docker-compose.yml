@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # Zookeeper (обязателен для Kafka)
   zookeeper:
     image: wurstmeister/zookeeper:latest
     container_name: zookeeper

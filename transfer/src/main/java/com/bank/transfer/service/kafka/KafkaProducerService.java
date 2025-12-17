@@ -65,26 +65,6 @@ public class KafkaProducerService {
                                    final String methodName,
                                    final Object requestData,
                                    final String status,
-                                   final String errorMessage,
-                                   final Long durationMs) {
-        final FeignCallEvent event = FeignCallEvent.builder()
-                .clientName(clientName)
-                .methodName(methodName)
-                .requestData(requestData)
-                .callTime(LocalDateTime.now())
-                .status(status)
-                .errorMessage(errorMessage)
-                .durationMs(durationMs)
-                .build();
-
-        sendEvent(FEIGN_CALLS_TOPIC, event);
-        log.info("📤 Событие вызова Feign отправлено: {}.{}, статус: {}", clientName, methodName, status);
-    }
-
-    public void sendFeignCallEvent(final String clientName,
-                                   final String methodName,
-                                   final Object requestData,
-                                   final String status,
                                    final String cacheStatus,
                                    final Long durationMs,
                                    final String errorMessage) {
