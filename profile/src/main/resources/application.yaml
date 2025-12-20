@@ -3,6 +3,8 @@ spring:
     name: profile-app
   profiles:
     active: local
+  cache:
+    cache-names: accountCache
 eureka:
   client:
     service-url:
@@ -10,5 +12,11 @@ eureka:
 feign:
   client:
     account-service:
-      url: http://localhost:8081
-
+      url: http://localhost:8085
+  config:
+    account-service:
+      url: http://localhost:8085
+logging:
+  level:
+    org.springframework.cache: TRACE
+    com.bank.profile.service.impl.ProfileAccountDetailsServiceImpl: DEBUG

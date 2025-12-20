@@ -29,7 +29,7 @@ public class AccountController {
      * @param id идентификатор аккаунта
      * @return {@link ResponseEntity} с {@link AccountDto} или 404 если не найден
      */
-    @GetMapping("/{id}")
+    @GetMapping("/details/{id}")
     public ResponseEntity<AccountDto> getAccountById(@PathVariable("id") Long id) {
         final Optional<AccountDto> account = accountDetailsService.getAccountDetailsById(id);
         return account.map(ResponseEntity::ok)
@@ -42,7 +42,7 @@ public class AccountController {
      * @param ids список идентификаторов аккаунтов
      * @return {@link ResponseEntity} со списком {@link AccountDto}
      */
-    @GetMapping("/by-ids")
+    @GetMapping("/read/all")
     public ResponseEntity<List<AccountDto>> getAccountsByIds(@RequestParam("ids") List<Long> ids) {
         final List<AccountDto> accounts = accountDetailsService.getAccountDetailsByIds(ids);
         return ResponseEntity.ok(accounts);
