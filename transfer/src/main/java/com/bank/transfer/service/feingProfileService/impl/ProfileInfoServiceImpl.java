@@ -24,6 +24,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
     private static final String GET_BATCH_METHOD = "getAccountDetailsBatch";
     private static final String STATUS_SUCCESS = "SUCCESS";
     private static final String STATUS_ERROR = "ERROR";
+    // TODO этот статус не используется, можно удалить до востребованности
     private static final String STATUS_WARN = "WARN";
     private static final String CACHE_HIT = "CACHE_HIT";
     private static final String CACHE_MISS = "CACHE_MISS";
@@ -46,6 +47,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         }
 
         String cacheStatus = CACHE_MISS;
+        // TODO тут можно не инициализировать
         AccountDetailsIdDto result = null;
 
         try {
@@ -84,7 +86,9 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         }
 
         String cacheStatus = CACHE_MISS;
+        // TODO тут можно не инициализировать
         List<AccountDetailsIdDto> result = null;
+        // TODO не используемая переменная
         final String cacheKey = BATCH_PREFIX + ids.hashCode();
 
         try {

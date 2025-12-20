@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
 @Slf4j
 @Service
 @RequiredArgsConstructor
+// TODO лучше в отдельный пакет вынести класс. И у кафки обычно не сервисаси,
+//  а хендлерами принято классы с логикой отправки именовать
 public class KafkaProducerService {
 
     private static final String SERVICE_LIFECYCLE_TOPIC = "service.lifecycle";
