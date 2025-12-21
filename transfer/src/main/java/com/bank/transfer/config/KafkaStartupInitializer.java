@@ -1,6 +1,6 @@
 package com.bank.transfer.config;
 
-import com.bank.transfer.service.kafka.KafkaProducerService;
+import com.bank.transfer.service.handler.KafkaEventHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
@@ -12,13 +12,13 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class KafkaStartupInitializer implements ApplicationRunner {
 
-    private final KafkaProducerService kafkaProducerService;
+    private final KafkaEventHandler kafkaEventHandler;
 
     @Override
     public void run(ApplicationArguments args) {
         try {
             Thread.sleep(3000);
-            kafkaProducerService.sendServiceStartupEvent();
+            kafkaEventHandler.sendServiceStartupEvent();
             log.info("✅ Kafka события настроены");
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

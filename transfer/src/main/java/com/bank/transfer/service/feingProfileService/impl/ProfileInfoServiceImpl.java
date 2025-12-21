@@ -3,7 +3,7 @@ package com.bank.transfer.service.feingProfileService.impl;
 import com.bank.transfer.dto.feignProfileDTO.AccountDetailsIdDto;
 import com.bank.transfer.feignClient.ProfileClient;
 import com.bank.transfer.service.feingProfileService.ProfileInfoService;
-import com.bank.transfer.service.kafka.KafkaProducerService;
+import com.bank.transfer.service.handler.KafkaEventHandler;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.Cache;
@@ -24,8 +24,6 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
     private static final String GET_BATCH_METHOD = "getAccountDetailsBatch";
     private static final String STATUS_SUCCESS = "SUCCESS";
     private static final String STATUS_ERROR = "ERROR";
-    // TODO этот статус не используется, можно удалить до востребованности
-    private static final String STATUS_WARN = "WARN";
     private static final String CACHE_HIT = "CACHE_HIT";
     private static final String CACHE_MISS = "CACHE_MISS";
     private static final String CACHE_NULL = "CACHE_NULL";
@@ -34,7 +32,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
     private static final String BATCH_PREFIX = "batch_";
 
     private final ProfileClient profileClient;
-    private final KafkaProducerService kafkaProducerService;
+    private final KafkaEventHandler kafkaEventHandler;
     private final CacheManager cacheManager;
 
     @Override
@@ -47,11 +45,9 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         }
 
         String cacheStatus = CACHE_MISS;
-        // TODO тут можно не инициализировать
-        AccountDetailsIdDto result = null;
 
         try {
-            result = getFromCache(id);
+            AccountDetailsIdDto result = getFromCache(id);
             if (result != null) {
                 cacheStatus = CACHE_HIT;
                 log.info("Cache HIT - Data retrieved from cache for ID: {}", id);
@@ -86,13 +82,8 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
         }
 
         String cacheStatus = CACHE_MISS;
-        // TODO тут можно не инициализировать
-        List<AccountDetailsIdDto> result = null;
-        // TODO не используемая переменная
-        final String cacheKey = BATCH_PREFIX + ids.hashCode();
-
         try {
-            result = getBatchFromCache(ids);
+            List<AccountDetailsIdDto> result = getBatchFromCache(ids);
             if (result != null) {
                 cacheStatus = CACHE_HIT;
                 log.info("Cache HIT - Batch data retrieved from cache for IDs: {}", ids);
@@ -197,7 +188,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
     }
 
     private void sendKafkaSuccessEvent(final Long id, final String cacheStatus, final long duration) {
-        kafkaProducerService.sendFeignCallEvent(
+        kafkaEventHandler.sendFeignCallEvent(
                 PROFILE_CLIENT,
                 GET_BY_ID_METHOD,
                 id,
@@ -210,7 +201,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
     }
 
     private void sendBatchKafkaSuccessEvent(final List<Long> ids, final String cacheStatus, final long duration) {
-        kafkaProducerService.sendFeignCallEvent(
+        kafkaEventHandler.sendFeignCallEvent(
                 PROFILE_CLIENT,
                 GET_BATCH_METHOD,
                 ids,
@@ -235,7 +226,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
 
     private void sendKafkaErrorEvent(final Long id, final String cacheStatus,
                                      final long duration, final String errorMessage) {
-        kafkaProducerService.sendFeignCallEvent(
+        kafkaEventHandler.sendFeignCallEvent(
                 PROFILE_CLIENT,
                 GET_BY_ID_METHOD,
                 id,
@@ -249,7 +240,7 @@ public class ProfileInfoServiceImpl implements ProfileInfoService {
 
     private void sendBatchKafkaErrorEvent(final Object requestData, final String cacheStatus,
                                           final long duration, final String errorMessage) {
-        kafkaProducerService.sendFeignCallEvent(
+        kafkaEventHandler.sendFeignCallEvent(
                 PROFILE_CLIENT,
                 GET_BATCH_METHOD,
                 requestData,

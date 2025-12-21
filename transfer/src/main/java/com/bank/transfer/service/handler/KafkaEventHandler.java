@@ -1,4 +1,4 @@
-package com.bank.transfer.service.kafka;
+package com.bank.transfer.service.handler;
 
 import com.bank.transfer.dto.kafka.StartEvent;
 import com.bank.transfer.dto.kafka.FeignCallEvent;
@@ -15,9 +15,7 @@ import java.time.LocalDateTime;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-// TODO лучше в отдельный пакет вынести класс. И у кафки обычно не сервисаси,
-//  а хендлерами принято классы с логикой отправки именовать
-public class KafkaProducerService {
+public class KafkaEventHandler {
 
     private static final String SERVICE_LIFECYCLE_TOPIC = "service.lifecycle";
     private static final String FEIGN_CALLS_TOPIC = "feign.calls";
