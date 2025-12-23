@@ -2,6 +2,7 @@ package com.bank.profile.service.impl;
 
 import com.bank.profile.dto.AccountDto;
 import com.bank.profile.feign.AccountFeignClient;
+import com.bank.profile.handler.KafkaEventHandler;
 import com.bank.profile.service.ProfileAccountDetailsService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -25,8 +26,12 @@ import java.util.Optional;
 public class ProfileAccountDetailsServiceImpl implements ProfileAccountDetailsService {
 
     private static final Logger LOG = LoggerFactory.getLogger(ProfileAccountDetailsServiceImpl.class);
+    private static final String ACCOUNT_SERVICE = "account-service";
+    private static final String GET_ACCOUNT_BY_ID = "getAccountById";
+    private static final String GET_ACCOUNT_BY_IDS = "getAccountByIds";
 
     AccountFeignClient accountFeignClient;
+    KafkaEventHandler kafkaEventHandler;
 
     @Override
     @Cacheable(value = "accountCache", key = "#id")
@@ -39,13 +44,16 @@ public class ProfileAccountDetailsServiceImpl implements ProfileAccountDetailsSe
 
             if (result != null) {
                 LOG.info("Получены данные из account сервиса для ID: {}", id);
+                kafkaEventHandler.sendFeignCallEvent(GET_ACCOUNT_BY_ID, ACCOUNT_SERVICE, true);
                 return Optional.of(result);
             } else {
                 LOG.warn("Account сервис вернул null для ID: {}", id);
+                kafkaEventHandler.sendFeignCallEvent(GET_ACCOUNT_BY_ID, ACCOUNT_SERVICE, false);
                 return Optional.empty();
             }
         } catch (Exception e) {
             LOG.error("Ошибка при получении деталей аккаунта с ID: {}", id, e);
+            kafkaEventHandler.sendFeignCallEvent(GET_ACCOUNT_BY_ID, ACCOUNT_SERVICE, false);
             return Optional.empty();
         }
     }
@@ -59,9 +67,11 @@ public class ProfileAccountDetailsServiceImpl implements ProfileAccountDetailsSe
             final ResponseEntity<List<AccountDto>> response = accountFeignClient.getAccountByIds(ids);
             final List<AccountDto> result = response.getBody() != null ? response.getBody() : List.of();
             LOG.info("Получены данные из account сервиса для IDs: {}", ids);
+            kafkaEventHandler.sendFeignCallEvent(GET_ACCOUNT_BY_IDS, ACCOUNT_SERVICE, true);
             return result;
         } catch (Exception e) {
             LOG.error("Ошибка при получении деталей аккаунтов по IDs: {}", ids, e);
+            kafkaEventHandler.sendFeignCallEvent(GET_ACCOUNT_BY_IDS, ACCOUNT_SERVICE, false);
             return List.of();
         }
     }

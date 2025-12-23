@@ -27,6 +27,3 @@ public interface ProfileAccountDetailsService {
      */
     List<AccountDto> getAccountDetailsByIds(List<Long> accountIds);
 }
-
-
-
