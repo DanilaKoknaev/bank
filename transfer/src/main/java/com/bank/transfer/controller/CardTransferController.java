@@ -1,7 +1,6 @@
 package com.bank.transfer.controller;
 
 import com.bank.transfer.dto.CardTransferDto;
-import com.bank.transfer.entity.CardTransferEntity;
 import com.bank.transfer.service.CardTransferService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

@@ -36,7 +36,24 @@ feign:
   client:
     profile:
       url: http://localhost:8089
+
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    url: /api/transfer/v3/api-docs
+    config-url: /api/transfer/v3/api-docs/swagger-config
+    urls-primary-name: Transfer API
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  paths-to-match: /**
+  packages-to-scan: com.bank.transfer.controller
+  override-with-generic-response: false
+
 logging:
   level:
     org.springframework.cache: TRACE
     com.bank.transfer.service.feingProfileService.impl: DEBUG
+    org.springdoc: INFO
+    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
